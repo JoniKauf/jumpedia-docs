@@ -277,234 +277,6 @@ Edits the user field mapping of the specified task for the specified user accord
 
 </Command>
 
-
-## Privileged
-
-### Creation & Deletion
-
-<Command
-    command="task create"
-    args={[
-        {
-            name: "task_name",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The name of the task to create.",
-        },
-        {
-            name: "list_name",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The name of the list to create the task in.",
-        },
-        {
-            name: "aliases_dsl_sequence",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The aliases of the task, specified via the Sequence DSL.",
-        },
-        {
-            name: "field_mapping_dsl",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The field mapping of the task, specified via the Mapping DSL.",
-        },
-    ]}
-    permissions={[
-        {
-            type: C.RankType.Community,
-            level: "Helper",
-        },
-    ]}
->
-
-Creates a new task in the specified list with the specified aliases and field mapping.
-
-</Command>
-
-<Command
-    command="task nuke"
-    args={[
-        {
-            name: "task_name",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The name of the task to delete.",
-        },
-        {
-            name: "list_name",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The name of the list containing the task.",
-        },
-    ]}
-    permissions={[
-        {
-            type: C.RankType.Community,
-            level: "Moderator",
-        },
-    ]}
->
-
-Deletes the specified task from the specified list. 
-
-Every field of this task will be cleared! Every user who has obtained this task will lose it and all its associated user fields will be cleared irreversibly as well!
-
-</Command>
-
-### Editing
-
-<Command
-    command="task edit name"
-    args={[
-        {
-            name: "task_name",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The name of the task to edit.",
-        },
-        {
-            name: "new_task_name",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The new name of the task.",
-        },
-        {
-            name: "list_name",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The name of the list containing the task.",
-        },
-    ]}
-    permissions={[
-        {
-            type: C.RankType.Community,
-            level: "Moderator",
-        },
-    ]}
->
-
-Changes the name of the specified task.
-
-</Command>
-
-<Command
-    command="task edit aliases"
-    args={[
-        {
-            name: "task_name",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The name of the task to edit.",
-        },
-        {
-            name: "new_task_aliases_dsl_sequence",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The new aliases of the task, specified via the Sequence DSL.",
-        },
-        {
-            name: "list_name",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The name of the list containing the task.",
-        },
-        {
-            name: "edit_mode",
-            requirement: C.ArgumentRequirement.Required,
-            description: "How the current and new aliases are edited together.",
-        },
-    ]}
-    permissions={[
-        {
-            type: C.RankType.Community,
-            level: "Moderator",
-        },
-    ]}
->
-
-Edits the aliases of the specified task according to the selected edit mode.
-
-</Command>
-
-<Command
-    command="task edit field_mapping"
-    args={[
-        {
-            name: "task_name",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The name of the task to edit.",
-        },
-        {
-            name: "list_name",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The name of the list containing the task.",
-        },
-        {
-            name: "new_field_mapping_dsl",
-            requirement: C.ArgumentRequirement.Required,
-            description: "The new field mapping of the task, specified via the Mapping DSL.",
-        },
-        {
-            name: "edit_mode",
-            requirement: C.ArgumentRequirement.Required,
-            description: "How the current and new field mapping are edited together.",
-        },
-    ]}
-    permissions={[
-        {
-            type: C.RankType.Community,
-            level: "Moderator",
-        },
-    ]}
->
-
-Edits the field mapping of the specified task according to the selected edit mode.
-
-</Command>
-
-## Bulk
-
-Bulk commands perform a command for many tasks at once. Every option that differs from task to task is specified via a text file instead of a single value, with **one line per task**. Line 1 of every file belongs to the first task, line 2 of every file belongs to the second task, and so on.
-
-Each line is read exactly like the corresponding option of the normal command. For example, a line of `aliases_dsl_sequence_file` is specified via the Sequence DSL, just like `aliases_dsl_sequence` of `/task create`.
-
-For example, suppose three tasks should be created in the list `Main`. The files of `/task bulk create` could then look like this:
-
-`task_name_file`:
-
-```text
-Railing Concussions
-Pole Kick
-Roof Hop
-```
-
-`list_name_file`:
-
-```text
-Main
-Main
-Main
-```
-
-`aliases_dsl_sequence_file`:
-
-```text
-RC
-_
-RH "Hop Roof"
-```
-
-`field_mapping_dsl_file`:
-
-```text
-(Location: "Metro Kingdom")
-(Location: "Cap Kingdom")
-(Location: "Metro Kingdom") (Type: Clip)
-```
-
-This creates `Railing Concussions` with the alias `RC`, `Pole Kick` without any aliases and `Roof Hop` with the aliases `RH` and `Hop Roof`, each with the field mapping of its line.
-
-All files of a bulk command must have the **same number of lines**. Empty lines at the end of a file are ignored, unless the file needs them to have as many lines as the first file. A line break at the very end of a file counts as one more, empty line, just like text editors show it. Files of optional options are the exception: they can be left out entirely or have fewer lines than the other files. A missing or empty line in such a file means the same as leaving out the option in the normal command.
-
-The lines are checked in the order in which they are written, and each line is checked against the result of the lines before it. For example, two lines of `/task bulk create` cannot create two tasks with the same name.
-
-Before anything is changed, Jumpedia checks every line and asks for a **confirmation** stating how many tasks are affected. If the confirmation is aborted or not given within 60 seconds, nothing changes.
-
-Bulk commands work in an **all or nothing** manner. If any line fails, Jumpedia shows the error together with the line it occurred in, and none of the lines are applied. Every line is checked again right after confirming, so changes made by others while the confirmation was open are taken into account as well.
-
-Each bulk command requires the same permissions as the normal command. Every file must contain UTF-8 text and cannot be bigger than 100,000 bytes. The community's limits apply as usual.
-
-### Give & Take
-
 <Command
     command="task bulk give"
     args={[
@@ -624,7 +396,74 @@ If a task appears on more than one line, its lines are applied one after another
 
 </Command>
 
-### Creation
+
+## Privileged
+
+### Creation & Deletion
+
+<Command
+    command="task create"
+    args={[
+        {
+            name: "task_name",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The name of the task to create.",
+        },
+        {
+            name: "list_name",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The name of the list to create the task in.",
+        },
+        {
+            name: "aliases_dsl_sequence",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The aliases of the task, specified via the Sequence DSL.",
+        },
+        {
+            name: "field_mapping_dsl",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The field mapping of the task, specified via the Mapping DSL.",
+        },
+    ]}
+    permissions={[
+        {
+            type: C.RankType.Community,
+            level: "Helper",
+        },
+    ]}
+>
+
+Creates a new task in the specified list with the specified aliases and field mapping.
+
+</Command>
+
+<Command
+    command="task nuke"
+    args={[
+        {
+            name: "task_name",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The name of the task to delete.",
+        },
+        {
+            name: "list_name",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The name of the list containing the task.",
+        },
+    ]}
+    permissions={[
+        {
+            type: C.RankType.Community,
+            level: "Moderator",
+        },
+    ]}
+>
+
+Deletes the specified task from the specified list. 
+
+Every field of this task will be cleared! Every user who has obtained this task will lose it and all its associated user fields will be cleared irreversibly as well!
+
+</Command>
 
 <Command
     command="task bulk create"
@@ -667,6 +506,109 @@ The names and aliases of the new tasks must not be in use by any task of the sam
 </Command>
 
 ### Editing
+
+<Command
+    command="task edit name"
+    args={[
+        {
+            name: "task_name",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The name of the task to edit.",
+        },
+        {
+            name: "new_task_name",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The new name of the task.",
+        },
+        {
+            name: "list_name",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The name of the list containing the task.",
+        },
+    ]}
+    permissions={[
+        {
+            type: C.RankType.Community,
+            level: "Moderator",
+        },
+    ]}
+>
+
+Changes the name of the specified task.
+
+</Command>
+
+<Command
+    command="task edit aliases"
+    args={[
+        {
+            name: "task_name",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The name of the task to edit.",
+        },
+        {
+            name: "new_task_aliases_dsl_sequence",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The new aliases of the task, specified via the Sequence DSL.",
+        },
+        {
+            name: "list_name",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The name of the list containing the task.",
+        },
+        {
+            name: "edit_mode",
+            requirement: C.ArgumentRequirement.Required,
+            description: "How the current and new aliases are edited together.",
+        },
+    ]}
+    permissions={[
+        {
+            type: C.RankType.Community,
+            level: "Moderator",
+        },
+    ]}
+>
+
+Edits the aliases of the specified task according to the selected edit mode.
+
+</Command>
+
+<Command
+    command="task edit field_mapping"
+    args={[
+        {
+            name: "task_name",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The name of the task to edit.",
+        },
+        {
+            name: "list_name",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The name of the list containing the task.",
+        },
+        {
+            name: "new_field_mapping_dsl",
+            requirement: C.ArgumentRequirement.Required,
+            description: "The new field mapping of the task, specified via the Mapping DSL.",
+        },
+        {
+            name: "edit_mode",
+            requirement: C.ArgumentRequirement.Required,
+            description: "How the current and new field mapping are edited together.",
+        },
+    ]}
+    permissions={[
+        {
+            type: C.RankType.Community,
+            level: "Moderator",
+        },
+    ]}
+>
+
+Edits the field mapping of the specified task according to the selected edit mode.
+
+</Command>
 
 <Command
     command="task bulk edit_name"
