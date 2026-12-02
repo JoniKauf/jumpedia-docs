@@ -316,6 +316,8 @@ The lines are checked in the order in which they are written, and each line is c
 
 A task can only appear once in the file.
 
+The n-th command goes through each file and uses the n-th line as its data. For example, the first command goes through each file and sees the first line of every file as its data.
+
 </Command>
 
 <Command
@@ -353,6 +355,8 @@ The lines are checked in the order in which they are written, and each line is c
 The specified user's user field mappings for the specified tasks are also cleared irreversibly!
 
 A task can only appear once in the file.
+
+The n-th command goes through each file and uses the n-th line as its data. For example, the first command goes through each file and sees the first line of every file as its data.
 
 </Command>
 
@@ -399,6 +403,8 @@ Edits the user field mapping of every task of the specified file for the specifi
 The lines are checked in the order in which they are written, and each line is checked against the result of the lines before it. If any line fails, Jumpedia shows the error together with the line it occurred in, and none of the lines are applied.
 
 If a task appears on more than one line, its lines are applied one after another in the order in which they are written.
+
+The n-th command goes through each file and uses the n-th line as its data. For example, the first command goes through each file and sees the first line of every file as its data.
 
 </Command>
 
@@ -510,6 +516,8 @@ The lines are checked in the order in which they are written, and each line is c
 An empty line in `aliases_dsl_sequence_file` means that the task has no aliases, the same as `_`.
 
 The names and aliases of the new tasks must not be in use by any task of the same list, including the tasks created by other lines of the files.
+
+The n-th command goes through each file and uses the n-th line as its data. For example, the first command goes through each file and sees the first line of every file as its data.
 
 </Command>
 
@@ -653,6 +661,8 @@ A name that is freed up by one line cannot be used as a new name by another line
 
 For example, swapping the names of two tasks requires two bulk edits. The first one renames both tasks to temporary names. The second one renames them to their final names.
 
+The n-th command goes through each file and uses the n-th line as its data. For example, the first command goes through each file and sees the first line of every file as its data.
+
 </Command>
 
 <Command
@@ -695,6 +705,8 @@ If a task appears on more than one line, its lines are applied one after another
 
 Aliases removed by one line can be used by a later line. Aliases can therefore be moved from one task to another within the same files, as long as the line removing them comes first.
 
+The n-th command goes through each file and uses the n-th line as its data. For example, the first command goes through each file and sees the first line of every file as its data.
+
 </Command>
 
 <Command
@@ -734,5 +746,7 @@ Edits the field mapping of every task of the specified file according to the sel
 The lines are checked in the order in which they are written, and each line is checked against the result of the lines before it. If any line fails, Jumpedia shows the error together with the line it occurred in, and none of the lines are applied.
 
 If a task appears on more than one line, its lines are applied one after another in the order in which they are written.
+
+The n-th command goes through each file and uses the n-th line as its data. For example, the first command goes through each file and sees the first line of every file as its data.
 
 </Command>
