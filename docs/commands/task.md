@@ -312,6 +312,8 @@ Edits the user field mapping of the specified task for the specified user accord
 
 Gives every task of the specified file to the specified user, marking them as completed. The user field mapping of the same line is also set.
 
+The lines are checked in the order in which they are written, and each line is checked against the result of the lines before it. If any line fails, Jumpedia shows the error together with the line it occurred in, and none of the lines are applied.
+
 A task can only appear once in the file.
 
 </Command>
@@ -345,6 +347,8 @@ A task can only appear once in the file.
 >
 
 Takes every task of the specified file from the specified user, marking them as not completed.
+
+The lines are checked in the order in which they are written, and each line is checked against the result of the lines before it. If any line fails, Jumpedia shows the error together with the line it occurred in, and none of the lines are applied.
 
 The specified user's user field mappings for the specified tasks are also cleared irreversibly!
 
@@ -391,6 +395,8 @@ A task can only appear once in the file.
 >
 
 Edits the user field mapping of every task of the specified file for the specified user according to the selected edit mode.
+
+The lines are checked in the order in which they are written, and each line is checked against the result of the lines before it. If any line fails, Jumpedia shows the error together with the line it occurred in, and none of the lines are applied.
 
 If a task appears on more than one line, its lines are applied one after another in the order in which they are written.
 
@@ -498,6 +504,8 @@ Every field of this task will be cleared! Every user who has obtained this task 
 >
 
 Creates a new task for every line of the specified files, with the aliases and field mapping of the same line.
+
+The lines are checked in the order in which they are written, and each line is checked against the result of the lines before it. If any line fails, Jumpedia shows the error together with the line it occurred in, and none of the lines are applied.
 
 An empty line in `aliases_dsl_sequence_file` means that the task has no aliases, the same as `_`.
 
@@ -639,6 +647,8 @@ Edits the field mapping of the specified task according to the selected edit mod
 
 Changes the name of every task of the specified file to the new name of the same line.
 
+The lines are checked in the order in which they are written, and each line is checked against the result of the lines before it. If any line fails, Jumpedia shows the error together with the line it occurred in, and none of the lines are applied.
+
 A name that is freed up by one line cannot be used as a new name by another line of the same files.
 
 For example, swapping the names of two tasks requires two bulk edits. The first one renames both tasks to temporary names. The second one renames them to their final names.
@@ -679,6 +689,8 @@ For example, swapping the names of two tasks requires two bulk edits. The first 
 
 Edits the aliases of every task of the specified file according to the selected edit mode.
 
+The lines are checked in the order in which they are written, and each line is checked against the result of the lines before it. If any line fails, Jumpedia shows the error together with the line it occurred in, and none of the lines are applied.
+
 If a task appears on more than one line, its lines are applied one after another in the order in which they are written.
 
 Aliases removed by one line can be used by a later line. Aliases can therefore be moved from one task to another within the same files, as long as the line removing them comes first.
@@ -718,6 +730,8 @@ Aliases removed by one line can be used by a later line. Aliases can therefore b
 >
 
 Edits the field mapping of every task of the specified file according to the selected edit mode.
+
+The lines are checked in the order in which they are written, and each line is checked against the result of the lines before it. If any line fails, Jumpedia shows the error together with the line it occurred in, and none of the lines are applied.
 
 If a task appears on more than one line, its lines are applied one after another in the order in which they are written.
 
